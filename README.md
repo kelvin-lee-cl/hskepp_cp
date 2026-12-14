@@ -1,0 +1,22 @@
+# HSKEPP Inlet Works control logic (annotated)
+
+Interactive HTML document for IW + PST control logic with SQLite-backed team annotations.
+
+## Run locally
+
+```bash
+npm install
+npm start
+```
+
+Open **http://localhost:3847/HSKEPP_IW_Control_Logic.html** (do not open the HTML file directly — annotations need the server).
+
+Default port: `3847` (override with `PORT`).
+
+## Annotations
+
+1. Enter **Your name** (required for new marks).
+2. Choose **Highlight** or **Box**, or **Browse** to use the page without adding marks.
+3. After creating a mark, type in the **Comment** field in the right panel; changes save automatically when the server is connected.
+
+Marks and comments are stored in `annotations.db` (gitignored).

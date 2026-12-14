@@ -1,0 +1,11 @@
+const fs = require("fs");
+const path = require("path");
+const h = fs.readFileSync(path.join(__dirname, "..", "HSKEPP_IW_Control_Logic.html"), "utf8");
+const a = h.indexOf('id="cl-00"');
+const s = h.indexOf("<svg", a);
+const e = h.indexOf("</svg>", s);
+const svg = h.slice(s, e);
+console.log("has 1201.0 rect:", /y="1201/.test(svg));
+console.log("Return:", svg.includes("Return"));
+const m = svg.match(/<rect[^>]*y="1201[^"]*"[^/]*\/>[^<]*/);
+console.log(m && m[0].slice(0, 200));

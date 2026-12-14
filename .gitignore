@@ -1,0 +1,4 @@
+node_modules/
+annotations.db
+annotations.db-wal
+annotations.db-shm

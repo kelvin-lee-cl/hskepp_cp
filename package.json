@@ -1,0 +1,23 @@
+{
+  "name": "hskepp-iw-control-logic-annotations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local server for HSKEPP control logic document with SQLite-backed annotations",
+  "scripts": {
+    "start": "node server.js",
+    "bake:diagrams": "node scripts/bake-diagrams.js && node scripts/fix-svg-ids.js",
+    "merge:iw-svg": "node scripts/merge-iw-svg.js",
+    "patch:iw-starts": "node scripts/apply-iw-start-labels.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^12.2.0",
+    "jsdom": "^29.1.1",
+    "mermaid": "^12.4.1"
+  }
+}
