@@ -61,6 +61,7 @@ body.annot-collapsed #annot-side{transform:translateX(100%)}
 #annot-list{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .annot-empty{font-size:12px;color:var(--muted);padding:8px 4px;line-height:1.5}
 .annot-item{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fcfdff;font-size:12px}
+.annot-item.selected{border-color:var(--brand);box-shadow:0 0 0 1px rgba(79,70,229,.15)}
 .annot-item .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
 .annot-item .tag{font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .annot-item .del{border:none;background:transparent;color:var(--alarm);cursor:pointer;font-size:11px;font-weight:600;padding:2px 4px}
@@ -1568,6 +1569,21 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
     return authorInput ? authorInput.value.trim() : '';
   }
 
+  function displayAuthor(a){
+    var n = (a && a.author) ? String(a.author).trim() : '';
+    if(n) return n;
+    var current = authorName();
+    if(current) return current;
+    return 'Add your name above';
+  }
+
+  function ensureMarkAuthor(a){
+    if(a && (!a.author || !String(a.author).trim()) && authorName()){
+      a.author = authorName();
+    }
+    return a;
+  }
+
   function requireAuthor(){
     var name = authorName();
     if(name) return name;
@@ -1701,12 +1717,19 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
     setTimeout(addHighlightFromSelection, 10);
   });
 
+  function syncSelection(){
+    layer.querySelectorAll('.mark').forEach(function(el){
+      el.classList.toggle('selected', el.dataset.id === selectedId);
+    });
+    listEl.querySelectorAll('.annot-item').forEach(function(el){
+      el.classList.toggle('selected', el.dataset.id === selectedId);
+    });
+  }
+
   function renderMarks(){
     layer.querySelectorAll('.mark').forEach(function(n){ n.remove(); });
     marks.forEach(function(a){ layer.appendChild(elForMark(a)); });
-    layer.querySelectorAll('.mark').forEach(function(el){
-      el.classList.toggle('selected', el.dataset.id===selectedId);
-    });
+    syncSelection();
     renderList();
   }
 
@@ -1719,8 +1742,10 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
     }
     emptyEl.style.display = 'none';
     marks.slice().reverse().forEach(function(a){
+      ensureMarkAuthor(a);
       var wrap = document.createElement('div');
       wrap.className = 'annot-item';
+      if(a.id === selectedId) wrap.classList.add('selected');
       wrap.dataset.id = a.id;
       var meta = document.createElement('div');
       meta.className = 'meta';
@@ -1736,16 +1761,24 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
       meta.appendChild(del);
       var auth = document.createElement('div');
       auth.className = 'author';
-      auth.textContent = a.author ? a.author : '(no name recorded)';
+      auth.textContent = displayAuthor(a);
       var ta = document.createElement('textarea');
-      ta.placeholder = 'Comment…';
+      ta.setAttribute('aria-label', 'Comment for ' + (a.type === 'box' ? 'box' : 'highlight'));
+      ta.placeholder = 'Type your comment here…';
       ta.value = a.note || '';
-      ta.addEventListener('focus', function(){ selectMark(a.id, true); });
+      ta.addEventListener('mousedown', function(e){ e.stopPropagation(); });
+      ta.addEventListener('click', function(e){ e.stopPropagation(); });
+      ta.addEventListener('focus', function(){
+        selectedId = a.id;
+        syncSelection();
+      });
       ta.addEventListener('input', function(){
         a.note = ta.value;
         scheduleNoteSave(a.id);
         var markEl = layer.querySelector('.mark[data-id="'+a.id+'"]');
-        if(markEl) markEl.title = a.note || markEl.title;
+        if(markEl){
+          markEl.title = (displayAuthor(a) + ': ' + (a.note || (a.type==='box' ? 'Box' : 'Highlight'))).trim();
+        }
       });
       wrap.appendChild(meta);
       wrap.appendChild(auth);
@@ -1756,7 +1789,7 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
 
   function selectMark(id, skipScroll){
     selectedId = id;
-    renderMarks();
+    syncSelection();
     if(!skipScroll){
       var item = listEl.querySelector('.annot-item[data-id="'+id+'"]');
       if(item) item.scrollIntoView({block:'nearest', behavior:'smooth'});
@@ -1786,14 +1819,17 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
   function patchMark(id){
     var a = marks.find(function(m){ return m.id===id; });
     if(!a) return;
+    ensureMarkAuthor(a);
     if(!apiOk || String(a.id).indexOf('local-')===0){
       saveLocalMarks();
       return;
     }
+    var body = { note: a.note };
+    if(a.author) body.author = a.author;
     fetch('/api/annotations/'+encodeURIComponent(id),{
       method:'PATCH',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({note:a.note})
+      body: JSON.stringify(body)
     }).then(function(r){
       if(!r.ok) throw new Error();
     }).catch(function(){
@@ -1821,12 +1857,15 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
   }
 
   function addMarkLocally(a){
+    ensureMarkAuthor(a);
     marks.push(a);
+    selectedId = a.id;
     saveLocalMarks();
     renderMarks();
-    selectMark(a.id, true);
-    var item = listEl.querySelector('.annot-item[data-id="'+a.id+'"] textarea');
-    if(item){ item.focus(); }
+    requestAnimationFrame(function(){
+      var item = listEl.querySelector('.annot-item[data-id="'+a.id+'"] textarea');
+      if(item){ item.focus(); }
+    });
   }
 
   function persistMark(a){

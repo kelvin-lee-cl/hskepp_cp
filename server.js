@@ -86,12 +86,19 @@ app.post("/api/annotations", (req, res) => {
 
 app.patch("/api/annotations/:id", (req, res) => {
   const { id } = req.params;
-  const { note, color } = req.body || {};
+  const { note, color, author } = req.body || {};
   if (!existsStmt.get(id)) return res.status(404).json({ error: "Not found" });
   let changed = false;
   if (typeof note === "string") {
     db.prepare("UPDATE annotations SET note = ? WHERE id = ?").run(note.slice(0, 4000), id);
     changed = true;
+  }
+  if (typeof author === "string") {
+    const authorTrim = author.trim().slice(0, 120);
+    if (authorTrim) {
+      db.prepare("UPDATE annotations SET author = ? WHERE id = ?").run(authorTrim, id);
+      changed = true;
+    }
   }
   if (typeof color === "string" && color.length) {
     db.prepare("UPDATE annotations SET color = ? WHERE id = ?").run(color, id);
@@ -107,9 +114,20 @@ app.delete("/api/annotations/:id", (req, res) => {
   res.status(204).end();
 });
 
+app.get("/health", (_req, res) => {
+  res.json({ ok: true });
+});
+
+app.get("/", (_req, res) => {
+  res.redirect("/HSKEPP_IW_Control_Logic.html");
+});
+
 app.use(express.static(ROOT));
 
-app.listen(PORT, () => {
-  console.log(`HSKEPP annotations server: http://localhost:${PORT}/HSKEPP_IW_Control_Logic.html`);
+const HOST = process.env.HOST || "0.0.0.0";
+app.listen(PORT, HOST, () => {
+  const base = HOST === "0.0.0.0" ? "localhost" : HOST;
+  console.log(`HSKEPP annotations server: http://${base}:${PORT}/HSKEPP_IW_Control_Logic.html`);
   console.log(`SQLite database: ${DB_PATH}`);
+  console.log("API: author required on new marks; PATCH saves comment + author");
 });
