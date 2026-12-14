@@ -13,6 +13,16 @@ Open **http://localhost:3847/HSKEPP_IW_Control_Logic.html** (do not open the HTM
 
 Default port: `3847` (override with `PORT`).
 
+## Docker (NAS or server)
+
+```bash
+docker compose up -d --build
+```
+
+Open `http://<your-nas-ip>:3847/HSKEPP_IW_Control_Logic.html`. Annotations persist in the `hskepp-data` volume (`DB_PATH=/data/annotations.db`).
+
+Change the published port in `docker-compose.yml` if `3847` is already in use.
+
 ## Annotations
 
 1. Enter **Your name** (required for new marks).
