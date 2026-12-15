@@ -3,7 +3,7 @@ node_modules
 annotations.db
 annotations.db-wal
 annotations.db-shm
-*.svg
-scripts
 .env
 .env.*
+# Old drafts only — runtime needs svg/iw, svg/pst, and svg-versions/*.svg
+svg/archived

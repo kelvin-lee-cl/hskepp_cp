@@ -15,13 +15,31 @@ Default port: `3847` (override with `PORT`).
 
 ## Docker (NAS or server)
 
+On the NAS, clone or copy this repo (or `git pull` for updates), then from the project folder:
+
 ```bash
 docker compose up -d --build
 ```
 
-Open `http://<your-nas-ip>:3847/HSKEPP_IW_Control_Logic.html`. Annotations persist in the `hskepp-data` volume (`DB_PATH=/data/annotations.db`).
+(`docker-compose` with a hyphen also works on older installs.)
+
+Open **`http://<your-nas-ip>:3847/HSKEPP_IW_Control_Logic.html`** — do **not** open the HTML file from File Station or a `file://` path; diagrams and annotations need the Node server.
+
+Annotations persist in the `hskepp-data` volume (`DB_PATH=/data/annotations.db`).
 
 Change the published port in `docker-compose.yml` if `3847` is already in use.
+
+### NAS troubleshooting
+
+| Symptom | What to check |
+|--------|----------------|
+| Page does not load / connection refused | Container not running, wrong IP, or port not published. In Container Manager (or `docker compose ps`), confirm the service is **Up**. Test from a PC: `curl http://<nas-ip>:3847/health` — expect `{"ok":true}`. |
+| Container exits immediately | View logs: `docker compose logs hskepp`. A common cause after an old image build was missing `scripts/` or SVG files; run **`docker compose up -d --build`** again on the latest repo. |
+| Blank diagrams or “offline” annotations | You are not using the server URL (see above), or the browser cache is stale — hard refresh (Ctrl+F5). |
+| Port conflict | Another service uses 3847; change `ports` in `docker-compose.yml` (e.g. `"8080:3847"`) and use that host port in the URL. |
+| Diagram uploads lost after recreate | Only `/data` is on a volume by default. For production NAS use, add bind mounts for `svg/` and `svg-versions/` if you rely on drag-and-drop updates. |
+
+After `git pull`, always rebuild: `docker compose up -d --build`.
 
 ## Annotations
 
