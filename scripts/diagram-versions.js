@@ -91,6 +91,18 @@ function prepareSvgForSection(sectionId, rawSvg, { forAnnotatedHtml } = {}) {
   return svg;
 }
 
+/** If the section has no revision rows yet, store the current canonical SVG as the first revision. */
+function ensureBaselineBeforeNewVersion(db, root, sectionId) {
+  if (listVersions(db, sectionId).length > 0) return;
+  const raw = readCanonicalSvg(root, sectionId);
+  if (!raw) return;
+  createVersion(db, root, sectionId, raw, {
+    label: "Original (baseline)",
+    author: "system",
+    setActive: true,
+  });
+}
+
 function createVersion(db, root, sectionId, rawSvg, { label = "", author = "", setActive = true } = {}) {
   const family = familyForSection(sectionId);
   const id = crypto.randomUUID();
@@ -225,11 +237,18 @@ function bootstrapPayload(db, root) {
   ) };
 }
 
+function createVersionFromUpload(db, root, sectionId, rawSvg, options = {}) {
+  ensureBaselineBeforeNewVersion(db, root, sectionId);
+  return createVersion(db, root, sectionId, rawSvg, options);
+}
+
 module.exports = {
   initSchema,
   ensureSeeded,
+  ensureBaselineBeforeNewVersion,
   familyForSection,
   createVersion,
+  createVersionFromUpload,
   setActiveVersion,
   getActiveVersionId,
   getVersion,

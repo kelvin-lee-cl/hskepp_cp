@@ -28,7 +28,7 @@ a { color: #4f46e5; }
 <p class="lead">Drop one or more standalone <code>.svg</code> files here while <code>npm start</code> is running.
 Each file is matched to a section from its diagram title (CL-OV, CL-01, CL-P2, …), saved under <code>svg/iw</code> or <code>svg/pst</code>,
 the previous file is moved to <code>svg/archived/</code>, and all HTML pages are refreshed automatically.
-<strong>Annotations in <code>annotations.db</code> are not touched.</strong></p>
+Each upload adds a <strong>new SVG revision</strong>; older revisions (and their comments) stay in <code>annotations.db</code>.</p>
 
 <div class="card">
 <label for="token">Upload token (only if <code>DIAGRAM_UPLOAD_TOKEN</code> is set on the server)</label>

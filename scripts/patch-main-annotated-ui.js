@@ -15,7 +15,7 @@ if (!html.includes("svg-revision-panel")) {
   process.exit(1);
 }
 
-if (html.includes("diagramBootstrap")) {
+if (html.includes("function visibleMarks()")) {
   console.log("Annotated UI already patched.");
   process.exit(0);
 }

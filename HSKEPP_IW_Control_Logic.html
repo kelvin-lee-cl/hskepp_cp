@@ -4188,6 +4188,16 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
     return best;
   }
 
+  function visibleMarks(){
+    return marks.filter(function(a){
+      if(!a.sectionId) return true;
+      var ver = versionForSection(a.sectionId);
+      if(!ver) return !a.diagramVersionId;
+      if(!a.diagramVersionId) return false;
+      return a.diagramVersionId === ver;
+    });
+  }
+
   function attachBoxHandles(el, a){
     var move = document.createElement('span');
     move.className = 'resize-handle move';
@@ -4324,7 +4334,8 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
       color: '#fde047',
       note: '',
       author: author,
-      sectionId: nearestSection(geom.y)
+      sectionId: nearestSection(geom.y),
+      diagramVersionId: versionForSection(nearestSection(geom.y))
     };
     persistMark(payload);
   }
@@ -4344,7 +4355,7 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
 
   function renderMarks(){
     layer.querySelectorAll('.mark').forEach(function(n){ n.remove(); });
-    marks.forEach(function(a){ layer.appendChild(elForMark(a)); });
+    visibleMarks().forEach(function(a){ layer.appendChild(elForMark(a)); });
     syncSelection();
     renderList();
   }
@@ -4352,12 +4363,18 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
   function renderList(){
     var items = listEl.querySelectorAll('.annot-item');
     items.forEach(function(n){ n.remove(); });
-    if(!marks.length){
+    var shown = visibleMarks();
+    if(!shown.length){
       emptyEl.style.display = '';
+      if(marks.length){
+        emptyEl.textContent = 'No comments on this SVG revision. Switch revision or add a new mark.';
+      } else {
+        emptyEl.textContent = 'No comments yet. Enter your name, then highlight text or draw a box.';
+      }
       return;
     }
     emptyEl.style.display = 'none';
-    marks.slice().reverse().forEach(function(a){
+    shown.slice().reverse().forEach(function(a){
       ensureMarkAuthor(a);
       var wrap = document.createElement('div');
       wrap.className = 'annot-item';
@@ -4582,7 +4599,8 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
         color: '#4f46e5',
         note: '',
         author: author,
-        sectionId: nearestSection(y)
+        sectionId: nearestSection(y),
+        diagramVersionId: versionForSection(nearestSection(y))
       };
       persistMark(payload);
     }
@@ -4590,21 +4608,30 @@ details pre{margin:0;padding:14px 16px;border-top:1px solid var(--line);overflow
     window.addEventListener('mouseup', onUp);
   });
 
-  fetch('/api/annotations').then(function(r){
-    if(!r.ok) throw new Error();
-    apiOk = true;
-    footEl.textContent = 'Connected · marks stored in annotations.db';
-    return r.json();
-  }).then(function(rows){
-    marks = rows || [];
-    renderMarks();
-  }).catch(function(){
-    apiOk = false;
-    marks = loadLocalMarks();
-    renderMarks();
-    footEl.textContent = marks.length
-      ? 'Offline — comments saved in this browser only. Run: npm install && npm start for shared storage.'
-      : 'Open via the server (npm start) for saved comments. Offline markings use browser storage only.';
-  });
+  function startAnnotationSession(){
+    return fetch('/api/annotations').then(function(r){
+      if(!r.ok) throw new Error();
+      apiOk = true;
+      footEl.textContent = 'Connected · marks stored per SVG revision in annotations.db';
+      return r.json();
+    }).then(function(rows){
+      marks = rows || [];
+      renderMarks();
+    });
+  }
+
+  initDiagramVersionsFromServer()
+    .then(function(){ return startAnnotationSession(); })
+    .catch(function(){
+      apiOk = false;
+      marks = loadLocalMarks();
+      renderMarks();
+      document.querySelectorAll('.svg-rev-body').forEach(function(el){
+        el.innerHTML = '<p class="svg-rev-meta">Connect via npm start to use SVG revision history and uploads.</p>';
+      });
+      footEl.textContent = marks.length
+        ? 'Offline — comments saved in this browser only. Run: npm install && npm start for shared storage.'
+        : 'Open via the server (npm start) for saved comments and SVG revisions.';
+    });
 })();
 </script></body></html>

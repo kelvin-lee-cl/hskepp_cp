@@ -16,6 +16,7 @@ const {
   initSchema,
   ensureSeeded,
   createVersion,
+  createVersionFromUpload,
   setActiveVersion,
   getActiveVersionId,
   getVersion,
@@ -306,7 +307,7 @@ app.post("/api/diagrams/sections/:sectionId/versions", requireUploadAuth, (req, 
     return res.status(400).json({ error: `SVG title does not match ${sectionId}` });
   }
   try {
-    const version = createVersion(db, ROOT, sectionId, svgText, {
+    const version = createVersionFromUpload(db, ROOT, sectionId, svgText, {
       label: label || `Revision ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
       author,
       setActive: true,
@@ -323,7 +324,7 @@ function importSvg(svg, { label, author } = {}) {
   let sectionId = detectIwSection(svg) || detectPstSection(svg);
   if (!sectionId) throw new Error("Could not detect CL section from SVG title");
   const family = familyForSection(sectionId);
-  const version = createVersion(db, ROOT, sectionId, svg, {
+  const version = createVersionFromUpload(db, ROOT, sectionId, svg, {
     label: label || "Imported",
     author: author || "",
     setActive: true,
@@ -349,7 +350,7 @@ app.put("/api/diagrams/:family/:sectionId", requireUploadAuth, (req, res) => {
     });
   }
   try {
-    const version = createVersion(db, ROOT, sectionId, body, { setActive: true });
+    const version = createVersionFromUpload(db, ROOT, sectionId, body, { setActive: true });
     const saved = saveSvgForSection(ROOT, family, sectionId, body);
     runDiagramSync();
     res.json({ ok: true, sectionId, file: saved.name, version });
