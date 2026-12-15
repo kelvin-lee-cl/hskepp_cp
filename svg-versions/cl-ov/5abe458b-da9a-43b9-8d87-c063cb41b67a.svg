@@ -1,0 +1,148 @@
+<svg preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 1210" width="927" height="1210" style="background:#FFFFFF;font-family:'Segoe UI','Inter',Arial,sans-serif">
+  <defs>
+    <marker id="arr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-fault" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0369A1"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="927" height="78" fill="#0F172A"/>
+  <rect x="24" y="16" width="84" height="26" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="66" y="34" text-anchor="middle" fill="#38BDF8" font-size="13" font-weight="700">CL-OV</text>
+  <text x="122" y="34" fill="#F8FAFC" font-size="17" font-weight="700">Inlet Works (IWT) Process &amp; Control Logic Overview</text>
+  <text x="24" y="59" fill="#94A3B8" font-size="11.5">Doc Ref: RCJV-HSKEPP-DDA-IWSTB-EL-03 Sec 4.1 | Overall process chain &amp; loop coordination</text>
+  <rect x="541.0" y="434.0" width="330.0" height="235.0" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="553.0" y="453.0" fill="#475569" font-size="11.5" font-weight="700">Plant Utilities (Supporting Sequences)</text>
+  <path d="M 251.0,156.0 L 251.0,177.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,261.0 L 251.0,273.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,355.0 L 251.0,376.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,442.0 L 251.0,467.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,551.0 L 251.0,568.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 590.0,314.0 L 508.0,314.0 Q 501.0,314.0 501.0,321.0 L 501.0,602.0 Q 501.0,609.0 494.0,609.0 L 359.0,609.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,650.0 L 251.0,690.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 370.5,739.0 L 586.5,739.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,788.0 L 251.0,800.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,898.0 L 251.0,908.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 590.0,499.0 L 523.0,499.0 Q 516.0,499.0 516.0,506.0 L 516.0,732.0 Q 516.0,739.0 509.0,739.0 L 370.5,739.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-dasharray="5,4" marker-end="url(#arr-flow)"/>
+  <path d="M 590.0,604.0 L 523.0,604.0 Q 516.0,604.0 516.0,611.0 L 516.0,842.0 Q 516.0,849.0 509.0,849.0 L 364.0,849.0" fill="none" stroke="#334155" stroke-width="1.65" stroke-dasharray="5,4" marker-end="url(#arr-flow)"/>
+  <path d="M 251.0,990.0 L 251.0,1012.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 144.0,1039.0 L 63.0,1039.0 Q 56.0,1039.0 56.0,1032.0 L 56.0,141.0 Q 56.0,134.0 63.0,134.0 L 183.0,134.0" fill="none" stroke="#0369A1" stroke-width="1.65" marker-end="url(#arr-loop)"/>
+  <rect x="183.0" y="112.0" width="136.0" height="44.0" rx="22.0" ry="22.0" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" filter="url(#card-shadow)"/>
+  <text x="251.0" y="138.2" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">Start</text>
+  <rect x="135.0" y="177.0" width="232.0" height="84.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="145.0" y1="177.0" x2="145.0" y2="261.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="357.0" y1="177.0" x2="357.0" y2="261.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="251.0" y="202.0" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-00 Mode Arbitration &amp;</text>
+  <text x="251.0" y="217.5" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Power Restore Gate</text>
+  <text x="251.0" y="233.0" text-anchor="middle" fill="#0369A1" font-size="10.2">SCADA Auto / Manual / Field /</text>
+  <text x="251.0" y="246.5" text-anchor="middle" fill="#0369A1" font-size="10.2">Switchboard / Off</text>
+  <rect x="137.0" y="273.0" width="228.0" height="82.0" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="251.0" y="297.0" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">Inlet Chambers (8x) +</text>
+  <text x="251.0" y="312.5" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">UL-03-04A1..H1</text>
+  <text x="251.0" y="328.0" text-anchor="middle" fill="#3730A3" font-size="10.2">Upstream from Rising Mains (Low</text>
+  <text x="251.0" y="341.5" text-anchor="middle" fill="#3730A3" font-size="10.2">&lt; 22.0 mPD alarm)</text>
+  <rect x="134.0" y="376.0" width="234.0" height="66.0" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="251.0" y="399.8" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">Flowmeter Dist. Channel</text>
+  <text x="251.0" y="415.2" text-anchor="middle" fill="#3730A3" font-size="10.2">UL-03-05A1 &amp; LE-03-05A1 | Manual</text>
+  <text x="251.0" y="428.8" text-anchor="middle" fill="#3730A3" font-size="10.2">Bypass PN-03-05A1</text>
+  <rect x="138.0" y="467.0" width="226.0" height="84.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="148.0" y1="467.0" x2="148.0" y2="551.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="354.0" y1="467.0" x2="354.0" y2="551.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="251.0" y="492.0" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-01 Influent Flowmeter</text>
+  <text x="251.0" y="507.5" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">System (3 Ch)</text>
+  <text x="251.0" y="523.0" text-anchor="middle" fill="#0369A1" font-size="10.2">2 Duty + 1 Standby |</text>
+  <text x="251.0" y="536.5" text-anchor="middle" fill="#0369A1" font-size="10.2">PN-03-02..04 &amp; EMF-03-02..04</text>
+  <rect x="143.0" y="568.0" width="216.0" height="82.0" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="251.0" y="592.0" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">Flowmeter Effluent &amp; Fine</text>
+  <text x="251.0" y="607.5" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">Screen Dist. Channel</text>
+  <text x="251.0" y="623.0" text-anchor="middle" fill="#3730A3" font-size="10.2">UL-03-06A1 / LE-03-06A1 -&gt;</text>
+  <text x="251.0" y="636.5" text-anchor="middle" fill="#3730A3" font-size="10.2">UL-04-01A1 + PN-04-01A1</text>
+  <rect x="590.0" y="272.0" width="232.0" height="84.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="600.0" y1="272.0" x2="600.0" y2="356.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="812.0" y1="272.0" x2="812.0" y2="356.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="706.0" y="297.0" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-05 Plant Sewerage</text>
+  <text x="706.0" y="312.5" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Lift-Up Pumping</text>
+  <text x="706.0" y="328.0" text-anchor="middle" fill="#0369A1" font-size="10.2">2 Tanks + CCP-18-01A1/02A1 -&gt;</text>
+  <text x="706.0" y="341.5" text-anchor="middle" fill="#0369A1" font-size="10.2">Fine Screen Dist. Ch</text>
+  <rect x="131.5" y="690.0" width="239.0" height="98.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="141.5" y1="690.0" x2="141.5" y2="788.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="360.5" y1="690.0" x2="360.5" y2="788.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="251.0" y="715.2" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-02 Fine Screening</text>
+  <text x="251.0" y="730.8" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">System (3 Ch + FS4 Future)</text>
+  <text x="251.0" y="746.2" text-anchor="middle" fill="#0369A1" font-size="10.2">2 Duty + 1 Standby |</text>
+  <text x="251.0" y="759.8" text-anchor="middle" fill="#0369A1" font-size="10.2">FSN-04-02..04 &amp; CL-02b</text>
+  <text x="251.0" y="773.2" text-anchor="middle" fill="#0369A1" font-size="10.2">Clearing</text>
+  <rect x="586.5" y="697.0" width="239.0" height="84.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="596.5" y1="697.0" x2="596.5" y2="781.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="815.5" y1="697.0" x2="815.5" y2="781.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="706.0" y="722.0" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-03 Screenings Conveying</text>
+  <text x="706.0" y="737.5" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">&amp; Compaction</text>
+  <text x="706.0" y="753.0" text-anchor="middle" fill="#0369A1" font-size="10.2">Train 1 (07A1) &amp; Train 2</text>
+  <text x="706.0" y="766.5" text-anchor="middle" fill="#0369A1" font-size="10.2">(08A1) + Diverters -&gt; Skip</text>
+  <rect x="138.0" y="800.0" width="226.0" height="98.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="148.0" y1="800.0" x2="148.0" y2="898.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="354.0" y1="800.0" x2="354.0" y2="898.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="251.0" y="825.2" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-04 Grit Removal,</text>
+  <text x="251.0" y="840.8" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Classifying &amp; Washing</text>
+  <text x="251.0" y="856.2" text-anchor="middle" fill="#0369A1" font-size="10.2">3 Grit Traps + TMX +</text>
+  <text x="251.0" y="869.8" text-anchor="middle" fill="#0369A1" font-size="10.2">MCP-05-06..08 -&gt; Classifiers</text>
+  <text x="251.0" y="883.2" text-anchor="middle" fill="#0369A1" font-size="10.2">GC -&gt; Skip</text>
+  <rect x="139.5" y="908.0" width="223.0" height="82.0" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="251.0" y="932.0" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">Grit Trap Effluent Channel</text>
+  <text x="251.0" y="947.5" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">-&gt; To PST</text>
+  <text x="251.0" y="963.0" text-anchor="middle" fill="#3730A3" font-size="10.2">UL-05-05A1 monitoring | Flows</text>
+  <text x="251.0" y="976.5" text-anchor="middle" fill="#3730A3" font-size="10.2">downstream to CL-PV</text>
+  <rect x="590.0" y="457.0" width="232.0" height="84.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="600.0" y1="457.0" x2="600.0" y2="541.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="812.0" y1="457.0" x2="812.0" y2="541.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="706.0" y="482.0" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-06 Channel Aeration</text>
+  <text x="706.0" y="497.5" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Blowers</text>
+  <text x="706.0" y="513.0" text-anchor="middle" fill="#0369A1" font-size="10.2">AB-06-01A1 / 02A1 (1 Duty + 1</text>
+  <text x="706.0" y="526.5" text-anchor="middle" fill="#0369A1" font-size="10.2">Standby) -&gt; Channels</text>
+  <rect x="590.0" y="555.0" width="232.0" height="98.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="600.0" y1="555.0" x2="600.0" y2="653.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="812.0" y1="555.0" x2="812.0" y2="653.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="706.0" y="580.2" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">CL-07 Plant Service Water</text>
+  <text x="706.0" y="595.8" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Flushing</text>
+  <text x="706.0" y="611.2" text-anchor="middle" fill="#0369A1" font-size="10.2">MBV-12-02 (Grit Traps) &amp;</text>
+  <text x="706.0" y="624.8" text-anchor="middle" fill="#0369A1" font-size="10.2">MBV-12-01</text>
+  <text x="706.0" y="638.2" text-anchor="middle" fill="#0369A1" font-size="10.2">(Classifiers/Compactors)</text>
+  <rect x="144.0" y="1012.0" width="214.0" height="54.0" rx="27.0" ry="27.0" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" filter="url(#card-shadow)"/>
+  <text x="251.0" y="1035.5" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Continuous 1 s PLC Scan</text>
+  <text x="251.0" y="1051.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Loop</text>
+  <rect x="464.4" y="384.5" width="143.2" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="536.0" y="398.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">Filtrate / Sewerage</text>
+  <rect x="406.3" y="729.5" width="122.8" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="467.7" y="743.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">Screenings + DVC</text>
+  <rect x="511.6" y="649.5" width="88.8" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="556.0" y="663.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">Channel Air</text>
+  <rect x="518.4" y="779.5" width="75.2" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="556.0" y="793.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">PSW Flush</text>
+  <rect x="61.6" y="564.5" width="88.8" height="19.0" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1"/>
+  <text x="106.0" y="578.0" text-anchor="middle" fill="#0369A1" font-size="10.8" font-weight="700">Repeat Scan</text>
+  <rect x="24" y="1084.0" width="879.0" height="62.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="36" y="1102.0" fill="#78350F" font-size="10.8">Note 1: Channel Aeration (CL-06) aerates Flowmeter, Fine Screen, and Grit Distribution Channels continuously via Duty Blower.</text>
+  <text x="36" y="1120.0" fill="#78350F" font-size="10.8">Note 2: Flow thresholds (TBC where marked in detail sheets) &amp; UL/LE setpoints are SCADA-adjustable within Appendix 4 ranges.</text>
+  <rect x="24" y="1160.0" width="879.0" height="34" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="38.0" y="1168.0" width="38" height="18" rx="9" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+  <text x="83.0" y="1181.0" fill="#334155" font-size="10.5">Start / End</text>
+  <polygon points="172.0,1168.0 186.0,1177.0 172.0,1186.0 158.0,1177.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+  <text x="193.0" y="1181.0" fill="#334155" font-size="10.5">Decision</text>
+  <rect x="258.0" y="1168.0" width="26" height="18" rx="4" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.3"/>
+  <text x="291.0" y="1181.0" fill="#334155" font-size="10.5">Process / Command</text>
+  <rect x="406.0" y="1168.0" width="28" height="18" rx="2" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.3"/>
+  <line x1="411.0" y1="1168.0" x2="411.0" y2="1186.0" stroke="#0369A1" stroke-width="1"/>
+  <line x1="429.0" y1="1168.0" x2="429.0" y2="1186.0" stroke="#0369A1" stroke-width="1"/>
+  <text x="441.0" y="1181.0" fill="#334155" font-size="10.5">Sub-Process / Duty Takeover</text>
+  <rect x="594.0" y="1168.0" width="26" height="18" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.3"/>
+  <text x="627.0" y="1181.0" fill="#334155" font-size="10.5">Timer / Delay</text>
+  <polygon points="715.0,1168.0 740.0,1168.0 735.0,1186.0 710.0,1186.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="746.0" y="1181.0" fill="#334155" font-size="10.5">Alarm / Fault</text>
+</svg>

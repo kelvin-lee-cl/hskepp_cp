@@ -31,6 +31,48 @@ Change the published port in `docker-compose.yml` if `3847` is already in use.
 
 Marks and comments are stored in `annotations.db` (gitignored).
 
+## Diagram SVG files
+
+Canonical diagrams live in:
+
+| Folder | Diagrams |
+|--------|----------|
+| `svg/iw/` | Inlet Works (CL-OV … CL-06/07) |
+| `svg/pst/` | Primary sedimentation (CL-PV … CL-P6) |
+| `svg/archived/` | Previous revisions when you replace a file |
+
+After you change files under `svg/iw` or `svg/pst`, refresh the HTML:
+
+```bash
+npm run sync:diagrams
+```
+
+### Update without git (drag and drop)
+
+1. Run `npm start`.
+2. Open **http://localhost:3847/diagram-update.html**.
+3. Drop one or more `.svg` files. The server detects the section from the diagram title, archives the old file, runs `sync:diagrams`, and updates the site.
+
+Optional: set `DIAGRAM_UPLOAD_TOKEN` in the environment and enter the same value on the upload page (recommended on a shared NAS).
+
+### SVG revisions and annotations
+
+Each diagram section has an **SVG revisions** panel (top bar: **Show SVG revisions**). Uploading a new SVG creates a new revision; older files are kept under `svg-versions/<section-id>/`.
+
+**Annotations are tied to the revision you are viewing**, not to the SVG file alone. When you select an older revision, you see that revision’s comments; a new upload starts with a blank comment set for that revision. Your browser remembers which revision you are reviewing per section; **Set team default** chooses what new visitors load first.
+
+Parameter tables list **Full name** between **Parameter** and **Default** (no separate description column).
+
+### If diagrams look like an old version
+
+Diagram sources of truth are **`svg/iw/`** and **`svg/pst/`** (plus **`svg-versions/`** for revision history in the database). If the HTML was reverted, run:
+
+```bash
+npm run restore:site
+```
+
+Then restart `npm start` and hard-refresh the browser (Ctrl+F5).
+
 ## Grok Build hosting
 
 - **Origin repo:** [kelvin-lee-code/hskepp-iw-control-logic](https://cursor.com/codebase/kelvin-lee-code/hskepp-iw-control-logic)

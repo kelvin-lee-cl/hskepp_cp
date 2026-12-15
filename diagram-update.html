@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSKEPP — Update control-logic SVGs</title>
+<style>
+:root { font-family: ui-sans-serif, system-ui, Arial; color: #0f172a; background: #f1f5f9; }
+body { max-width: 720px; margin: 2rem auto; padding: 0 1rem 3rem; }
+h1 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+p.lead { color: #475569; line-height: 1.5; margin-top: 0; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; margin: 1rem 0; }
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+input[type=password], input[type=text] { width: 100%; box-sizing: border-box; padding: 0.5rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; }
+.drop {
+  border: 2px dashed #94a3b8; border-radius: 12px; padding: 2.5rem 1rem; text-align: center;
+  background: #f8fafc; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.drop.drag { border-color: #4f46e5; background: #eef2ff; }
+.drop b { display: block; margin-bottom: 0.35rem; }
+#log { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; white-space: pre-wrap; color: #334155; min-height: 4rem; }
+a { color: #4f46e5; }
+.status { font-size: 0.9rem; color: #64748b; }
+</style>
+</head>
+<body>
+<h1>Update control-logic diagrams</h1>
+<p class="lead">Drop one or more standalone <code>.svg</code> files here while <code>npm start</code> is running.
+Each file is matched to a section from its diagram title (CL-OV, CL-01, CL-P2, …), saved under <code>svg/iw</code> or <code>svg/pst</code>,
+the previous file is moved to <code>svg/archived/</code>, and all HTML pages are refreshed automatically.
+<strong>Annotations in <code>annotations.db</code> are not touched.</strong></p>
+
+<div class="card">
+<label for="token">Upload token (only if <code>DIAGRAM_UPLOAD_TOKEN</code> is set on the server)</label>
+<input type="password" id="token" placeholder="Leave blank if uploads are open on your LAN" autocomplete="off">
+</div>
+
+<div class="card">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop SVG files">
+<b>Drag &amp; drop SVG files</b>
+<span>or click to choose files</span>
+<input type="file" id="file" accept=".svg,image/svg+xml" multiple hidden>
+</div>
+<p class="status" id="status"></p>
+<pre id="log"></pre>
+</div>
+
+<p><a href="/HSKEPP_IW_Control_Logic.html">← Back to annotated document</a></p>
+
+<script>
+(function(){
+  var drop = document.getElementById('drop');
+  var fileInput = document.getElementById('file');
+  var logEl = document.getElementById('log');
+  var statusEl = document.getElementById('status');
+  var tokenEl = document.getElementById('token');
+
+  fetch('/api/diagrams/catalog').then(function(r){ return r.json(); }).then(function(c){
+    statusEl.textContent = c.uploadTokenRequired
+      ? 'Server requires X-Diagram-Token (enter it above).'
+      : 'Uploads enabled without a token on this server.';
+  }).catch(function(){
+    statusEl.textContent = 'Cannot reach server — run npm start first.';
+  });
+
+  function headers(){
+    var h = { 'Content-Type': 'application/json' };
+    var t = tokenEl.value.trim();
+    if (t) h['X-Diagram-Token'] = t;
+    return h;
+  }
+
+  function log(line){ logEl.textContent += line + '\n'; }
+
+  function uploadOne(text, name){
+    return fetch('/api/diagrams/import', {
+      method: 'POST',
+      headers: headers(),
+      body: JSON.stringify({ svg: text })
+    }).then(function(r){
+      return r.json().then(function(j){ return { ok: r.ok, status: r.status, body: j, name: name }; });
+    });
+  }
+
+  function handleFiles(files){
+    logEl.textContent = '';
+    var list = Array.from(files).filter(function(f){ return /\.svg$/i.test(f.name); });
+    if (!list.length){ log('No .svg files selected.'); return; }
+    statusEl.textContent = 'Uploading ' + list.length + ' file(s)…';
+    var chain = Promise.resolve();
+    list.forEach(function(file){
+      chain = chain.then(function(){
+        return file.text().then(function(text){
+          return uploadOne(text, file.name).then(function(res){
+            if (res.ok) {
+              log('✓ ' + file.name + ' → ' + res.body.family + ' / ' + res.body.sectionId);
+            } else {
+              log('✗ ' + file.name + ' (' + res.status + '): ' + (res.body.error || 'failed'));
+            }
+          });
+        });
+      });
+    });
+    chain.then(function(){
+      statusEl.textContent = 'Done — reload the main document to see new diagrams.';
+    });
+  }
+
+  drop.addEventListener('click', function(){ fileInput.click(); });
+  drop.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener('change', function(){ handleFiles(fileInput.files); fileInput.value = ''; });
+  drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', function(){ drop.classList.remove('drag'); });
+  drop.addEventListener('drop', function(e){
+    e.preventDefault();
+    drop.classList.remove('drag');
+    handleFiles(e.dataTransfer.files);
+  });
+})();
+</script>
+</body>
+</html>

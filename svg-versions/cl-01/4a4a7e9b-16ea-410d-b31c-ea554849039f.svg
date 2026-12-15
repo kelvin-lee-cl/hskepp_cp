@@ -1,0 +1,159 @@
+<svg preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1327 1226" width="1327" height="1226" style="background:#FFFFFF;font-family:'Segoe UI','Inter',Arial,sans-serif">
+  <defs>
+    <marker id="arr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-fault" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0369A1"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1327" height="78" fill="#0F172A"/>
+  <rect x="24" y="16" width="84" height="26" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="66" y="34" text-anchor="middle" fill="#38BDF8" font-size="13" font-weight="700">CL-01</text>
+  <text x="122" y="34" fill="#F8FAFC" font-size="17" font-weight="700">Influent Flowmeter System (3 Channels: 2 Duty + 1 Standby)</text>
+  <text x="24" y="59" fill="#94A3B8" font-size="11.5">Doc Ref: Sec 4.2.2 | EMF-03-02A1..04A1, PN-03-02..04A1/B1, UL-03-04..06, LE-03-05..06</text>
+  <path d="M 456.0,156.0 L 456.0,178.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 456.0,260.0 L 456.0,274.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 575.5,329.0 L 731.0,329.0" fill="none" stroke="#DC2626" stroke-width="1.65" marker-end="url(#arr-fault)"/>
+  <path d="M 836.0,379.0 L 836.0,384.5 Q 836.0,389.0 831.5,389.0 L 658.0,389.0 Q 651.0,389.0 651.0,396.0 L 651.0,442.0 Q 651.0,449.0 644.0,449.0 L 586.5,449.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 456.0,384.0 L 456.0,402.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 586.5,449.0 L 723.5,449.0" fill="none" stroke="#DC2626" stroke-width="1.65" marker-end="url(#arr-fault)"/>
+  <path d="M 836.0,499.0 L 836.0,501.7 Q 836.0,504.0 833.7,504.0 L 658.0,504.0 Q 651.0,504.0 651.0,511.0 L 651.0,562.0 Q 651.0,569.0 644.0,569.0 L 586.5,569.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 456.0,496.0 L 456.0,522.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 586.5,569.0 L 720.0,569.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 836.0,616.0 L 836.0,653.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 952.0,569.0 L 1047.0,569.0" fill="none" stroke="#DC2626" stroke-width="1.65" marker-end="url(#arr-fault)"/>
+  <path d="M 836.0,735.0 L 836.0,882.0 Q 836.0,889.0 829.0,889.0 L 658.0,889.0 Q 651.0,889.0 651.0,896.0 L 651.0,952.0 Q 651.0,959.0 644.0,959.0 L 579.0,959.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 1156.0,619.0 L 1156.0,867.0 Q 1156.0,874.0 1149.0,874.0 L 658.0,874.0 Q 651.0,874.0 651.0,881.0 L 651.0,952.0 Q 651.0,959.0 644.0,959.0 L 579.0,959.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 456.0,616.0 L 456.0,657.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 336.5,704.0 L 213.0,704.0 Q 206.0,704.0 206.0,711.0 L 206.0,793.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 456.0,751.0 L 456.0,767.0 Q 456.0,774.0 463.0,774.0 L 529.0,774.0 Q 536.0,774.0 536.0,781.0 L 536.0,793.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 206.0,875.0 L 206.0,952.0 Q 206.0,959.0 213.0,959.0 L 333.0,959.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 536.0,875.0 L 536.0,892.0 Q 536.0,899.0 529.0,899.0 L 458.3,899.0 Q 456.0,899.0 456.0,901.3 L 456.0,904.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 579.0,959.0 L 720.0,959.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 456.0,1014.0 L 456.0,1036.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 836.0,1009.0 L 836.0,1052.0 Q 836.0,1059.0 829.0,1059.0 L 534.0,1059.0" fill="none" stroke="#334155" stroke-width="1.65" marker-end="url(#arr-flow)"/>
+  <path d="M 378.0,1059.0 L 63.0,1059.0 Q 56.0,1059.0 56.0,1052.0 L 56.0,141.0 Q 56.0,134.0 63.0,134.0 L 388.0,134.0" fill="none" stroke="#0369A1" stroke-width="1.65" marker-end="url(#arr-loop)"/>
+  <rect x="388.0" y="112.0" width="136.0" height="44.0" rx="22.0" ry="22.0" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" filter="url(#card-shadow)"/>
+  <text x="456.0" y="138.2" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">Start</text>
+  <rect x="337.0" y="178.0" width="238.0" height="82.0" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="456.0" y="202.0" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">Read Levels &amp; Total Influent</text>
+  <text x="456.0" y="217.5" text-anchor="middle" fill="#1E1B4B" font-size="11.5" font-weight="700">Flow (Q_total)</text>
+  <text x="456.0" y="233.0" text-anchor="middle" fill="#3730A3" font-size="10.2">Inlet UL-03-04A1..H1 (&lt;22.0 mPD</text>
+  <text x="456.0" y="246.5" text-anchor="middle" fill="#3730A3" font-size="10.2">alarm), UL-03-05/06, LE-03-05/06</text>
+  <polygon points="456.0,274.0 575.5,329.0 456.0,384.0 336.5,329.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="456.0" y="317.8" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">UL-03-05A1 or</text>
+  <text x="456.0" y="333.2" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">LE-03-05/06 High-High</text>
+  <text x="456.0" y="348.8" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Level?</text>
+  <polygon points="737.0,279.0 947.0,279.0 935.0,379.0 725.0,379.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="836.0" y="304.2" text-anchor="middle" fill="#7F1D1D" font-size="11.5" font-weight="700">ALARM: Ch. High-High -&gt;</text>
+  <text x="836.0" y="319.8" text-anchor="middle" fill="#7F1D1D" font-size="11.5" font-weight="700">Operator Open Bypass</text>
+  <text x="836.0" y="335.2" text-anchor="middle" fill="#7F1D1D" font-size="11.5" font-weight="700">PN-03-05A1</text>
+  <text x="836.0" y="350.8" text-anchor="middle" fill="#991B1B" font-size="10.2">Manual penstock override;</text>
+  <text x="836.0" y="364.2" text-anchor="middle" fill="#991B1B" font-size="10.2">monitor UL/LE fault alarms</text>
+  <polygon points="456.0,402.0 586.5,449.0 456.0,496.0 325.5,449.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="456.0" y="445.5" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Fault on Active Penstock</text>
+  <text x="456.0" y="461.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">(Up/Down) or EMF Sensor?</text>
+  <rect x="723.5" y="399.0" width="225.0" height="100.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="733.5" y1="399.0" x2="733.5" y2="499.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="938.5" y1="399.0" x2="938.5" y2="499.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="836.0" y="424.2" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Close Partner Penstock |</text>
+  <text x="836.0" y="439.8" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Mark Faulty | Standby</text>
+  <text x="836.0" y="455.2" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Takes Over</text>
+  <text x="836.0" y="470.8" text-anchor="middle" fill="#0369A1" font-size="10.2">Alarm to SCADA; both</text>
+  <text x="836.0" y="484.2" text-anchor="middle" fill="#0369A1" font-size="10.2">PN-03-0xA1 &amp; B1 interlocked</text>
+  <polygon points="456.0,522.0 586.5,569.0 456.0,616.0 325.5,569.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="456.0" y="565.5" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Dist. Ch. UL-03-05A1</text>
+  <text x="456.0" y="581.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">High Level (&gt;= High SP)?</text>
+  <polygon points="836.0,522.0 952.0,569.0 836.0,616.0 720.0,569.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="836.0" y="565.5" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Q_total &lt; 1.854 m3/s</text>
+  <text x="836.0" y="581.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">(High Override)?</text>
+  <rect x="722.0" y="653.0" width="228.0" height="82.0" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="836.0" y="677.0" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">Open 2nd Duty Up &amp; Down</text>
+  <text x="836.0" y="692.5" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">Penstocks</text>
+  <text x="836.0" y="708.0" text-anchor="middle" fill="#047857" font-size="10.2">Hold open until High clears for</text>
+  <text x="836.0" y="721.5" text-anchor="middle" fill="#047857" font-size="10.2">1 min (0-5 min adj.)</text>
+  <polygon points="1053.0,519.0 1271.0,519.0 1259.0,619.0 1041.0,619.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="1156.0" y="544.2" text-anchor="middle" fill="#7F1D1D" font-size="11.5" font-weight="700">ALARM: Request Operator</text>
+  <text x="1156.0" y="559.8" text-anchor="middle" fill="#7F1D1D" font-size="11.5" font-weight="700">Open Standby Ch.</text>
+  <text x="1156.0" y="575.2" text-anchor="middle" fill="#7F1D1D" font-size="11.5" font-weight="700">Manually</text>
+  <text x="1156.0" y="590.8" text-anchor="middle" fill="#991B1B" font-size="10.2">Both Duty already open under</text>
+  <text x="1156.0" y="604.2" text-anchor="middle" fill="#991B1B" font-size="10.2">high flow</text>
+  <polygon points="456.0,657.0 575.5,704.0 456.0,751.0 336.5,704.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="456.0" y="700.5" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Q_total &gt;= 1.854 m3/s</text>
+  <text x="456.0" y="716.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">for 10 s?</text>
+  <rect x="91.0" y="793.0" width="230.0" height="82.0" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="206.0" y="817.0" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">Scenario 1: 1st Duty Ch.</text>
+  <text x="206.0" y="832.5" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">Open | 2nd &amp; Standby Closed</text>
+  <text x="206.0" y="848.0" text-anchor="middle" fill="#047857" font-size="10.2">Open PN-03-0xA1 &amp; PN-03-0xB1 on</text>
+  <text x="206.0" y="861.5" text-anchor="middle" fill="#047857" font-size="10.2">1st Duty only</text>
+  <rect x="424.5" y="793.0" width="223.0" height="82.0" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="536.0" y="817.0" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">Scenario 2: 1st &amp; 2nd Duty</text>
+  <text x="536.0" y="832.5" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">Ch. Open | Standby Closed</text>
+  <text x="536.0" y="848.0" text-anchor="middle" fill="#047857" font-size="10.2">Open both inlet &amp; outlet</text>
+  <text x="536.0" y="861.5" text-anchor="middle" fill="#047857" font-size="10.2">penstocks on 1st &amp; 2nd Duty</text>
+  <polygon points="456.0,904.0 579.0,959.0 456.0,1014.0 333.0,959.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <text x="456.0" y="947.8" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Channel Run / Queue</text>
+  <text x="456.0" y="963.2" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Timer &gt;= 8 h (480 min,</text>
+  <text x="456.0" y="978.8" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">0-720 adj.)?</text>
+  <rect x="720.0" y="909.0" width="232.0" height="100.0" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" filter="url(#card-shadow)"/>
+  <line x1="730.0" y1="909.0" x2="730.0" y2="1009.0" stroke="#0369A1" stroke-width="1.4"/>
+  <line x1="942.0" y1="909.0" x2="942.0" y2="1009.0" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="836.0" y="934.2" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Rotate Queue: Open Next</text>
+  <text x="836.0" y="949.8" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Standby -&gt; Close Outgoing</text>
+  <text x="836.0" y="965.2" text-anchor="middle" fill="#0C4A6E" font-size="11.5" font-weight="700">Duty</text>
+  <text x="836.0" y="980.8" text-anchor="middle" fill="#0369A1" font-size="10.2">Open-before-close bumpless</text>
+  <text x="836.0" y="994.2" text-anchor="middle" fill="#0369A1" font-size="10.2">changeover</text>
+  <rect x="378.0" y="1036.0" width="156.0" height="46.0" rx="23.0" ry="23.0" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" filter="url(#card-shadow)"/>
+  <text x="456.0" y="1063.2" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Return to Start</text>
+  <rect x="628.3" y="319.5" width="34.4" height="19.0" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="645.5" y="333.0" text-anchor="middle" fill="#B91C1C" font-size="10.8" font-weight="700">Yes</text>
+  <rect x="440.0" y="382.6" width="32.0" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="456.0" y="396.1" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">No</text>
+  <rect x="630.9" y="439.5" width="34.4" height="19.0" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="648.1" y="453.0" text-anchor="middle" fill="#B91C1C" font-size="10.8" font-weight="700">Yes</text>
+  <rect x="440.0" y="498.2" width="32.0" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="456.0" y="511.7" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">No</text>
+  <rect x="629.4" y="559.5" width="34.4" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="646.6" y="573.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">Yes</text>
+  <rect x="818.8" y="623.1" width="34.4" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="836.0" y="636.6" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">Yes</text>
+  <rect x="978.8" y="559.5" width="32.0" height="19.0" rx="4" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="994.8" y="573.0" text-anchor="middle" fill="#B91C1C" font-size="10.8" font-weight="700">No</text>
+  <rect x="440.0" y="625.0" width="32.0" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="456.0" y="638.5" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">No</text>
+  <rect x="261.8" y="694.5" width="32.0" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="277.8" y="708.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">No</text>
+  <rect x="474.8" y="764.5" width="34.4" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="492.0" y="778.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">Yes</text>
+  <rect x="625.2" y="949.5" width="34.4" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="642.5" y="963.0" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">Yes</text>
+  <rect x="440.0" y="1014.4" width="32.0" height="19.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="456.0" y="1027.9" text-anchor="middle" fill="#0F172A" font-size="10.8" font-weight="700">No</text>
+  <rect x="198.9" y="1049.5" width="68.4" height="19.0" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1"/>
+  <text x="233.1" y="1063.0" text-anchor="middle" fill="#0369A1" font-size="10.8" font-weight="700">1 s Scan</text>
+  <rect x="24" y="1100.0" width="1279.0" height="62.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="36" y="1118.0" fill="#78350F" font-size="10.8">Note 1: Additional level alarms monitored: UL-03-04A1..H1 Low (22.0 mPD) &amp; Fault; UL-03-05A1 Low/Fault; UL-03-06A1 High/Low/Fault.</text>
+  <text x="36" y="1136.0" fill="#78350F" font-size="10.8">Note 2: Open-before-close sequence ensures flow path continuity during Duty/Standby rotation.</text>
+  <rect x="24" y="1176.0" width="1279.0" height="34" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="38.0" y="1184.0" width="38" height="18" rx="9" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+  <text x="83.0" y="1197.0" fill="#334155" font-size="10.5">Start / End</text>
+  <polygon points="172.0,1184.0 186.0,1193.0 172.0,1202.0 158.0,1193.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+  <text x="193.0" y="1197.0" fill="#334155" font-size="10.5">Decision</text>
+  <rect x="258.0" y="1184.0" width="26" height="18" rx="4" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.3"/>
+  <text x="291.0" y="1197.0" fill="#334155" font-size="10.5">Process / Command</text>
+  <rect x="406.0" y="1184.0" width="28" height="18" rx="2" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.3"/>
+  <line x1="411.0" y1="1184.0" x2="411.0" y2="1202.0" stroke="#0369A1" stroke-width="1"/>
+  <line x1="429.0" y1="1184.0" x2="429.0" y2="1202.0" stroke="#0369A1" stroke-width="1"/>
+  <text x="441.0" y="1197.0" fill="#334155" font-size="10.5">Sub-Process / Duty Takeover</text>
+  <rect x="594.0" y="1184.0" width="26" height="18" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.3"/>
+  <text x="627.0" y="1197.0" fill="#334155" font-size="10.5">Timer / Delay</text>
+  <polygon points="715.0,1184.0 740.0,1184.0 735.0,1202.0 710.0,1202.0" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="746.0" y="1197.0" fill="#334155" font-size="10.5">Alarm / Fault</text>
+</svg>
